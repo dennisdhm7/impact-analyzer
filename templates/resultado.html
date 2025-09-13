@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Resultado del análisis</h2>
+  <p><b>Archivo:</b> {{ archivo }}</p>
+
+  <h3>Tablas detectadas</h3>
+  <table>
+    <tr><th>Nombre de tabla</th></tr>
+    {% for t in tablas %}
+      <tr><td>{{ t }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h3>Columnas detectadas</h3>
+  <table>
+    <tr><th>Tabla</th><th>Columna</th></tr>
+    {% for t, c in columnas %}
+      <tr><td>{{ t }}</td><td>{{ c }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <!-- Botón de exportar -->
+  <form method="post" action="/exportar_pdf">
+    {% for t in tablas %}
+      <input type="hidden" name="tablas" value="{{ t }}">
+    {% endfor %}
+    {% for t, c in columnas %}
+      <input type="hidden" name="columnas" value="{{ t }}.{{ c }}">
+    {% endfor %}
+    <button type="submit">Exportar a PDF</button>
+  </form>
+
+  <p><a href="/">← Nuevo análisis</a></p>
+{% endblock %}

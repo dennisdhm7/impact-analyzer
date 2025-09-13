@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparación de esquemas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            margin-top: 40px;
+            max-width: 900px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        thead {
+            font-size: 15px;
+        }
+        tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+        .btn-custom {
+            margin-top: 20px;
+        }
+        .badge-new {
+            background-color: #28a745;
+        }
+        .badge-del {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container bg-white p-4 shadow rounded">
+        <h2 class="text-center">⚡ Comparación de esquemas ⚡</h2>
+
+        <p><strong>Esquema actual:</strong> {{ archivo1 }}</p>
+        <p><strong>Esquema modificado:</strong> {{ archivo2 }}</p>
+
+        <hr>
+
+        <h4 class="text-success">✅ Tablas nuevas</h4>
+        {% if tablas_nuevas %}
+        <ul class="list-group mb-4">
+            {% for t in tablas_nuevas %}
+                <li class="list-group-item list-group-item-success">{{ t }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted">No hay tablas nuevas</p>
+        {% endif %}
+
+        <h4 class="text-danger">❌ Tablas eliminadas</h4>
+        {% if tablas_eliminadas %}
+        <ul class="list-group mb-4">
+            {% for t in tablas_eliminadas %}
+                <li class="list-group-item list-group-item-danger">{{ t }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted">No hay tablas eliminadas</p>
+        {% endif %}
+
+        <h4 class="text-success">✅ Columnas nuevas</h4>
+        {% if columnas_nuevas %}
+        <table class="table table-bordered">
+            <thead class="table-success">
+                <tr>
+                    <th>Tabla</th>
+                    <th>Columna nueva</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tabla, col in columnas_nuevas %}
+                <tr>
+                    <td>{{ tabla }}</td>
+                    <td>{{ col }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No hay columnas nuevas</p>
+        {% endif %}
+
+        <h4 class="text-danger">❌ Columnas eliminadas</h4>
+        {% if columnas_eliminadas %}
+        <table class="table table-bordered">
+            <thead class="table-danger">
+                <tr>
+                    <th>Tabla</th>
+                    <th>Columna eliminada</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tabla, col in columnas_eliminadas %}
+                <tr>
+                    <td>{{ tabla }}</td>
+                    <td>{{ col }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No hay columnas eliminadas</p>
+        {% endif %}
+
+        <div class="text-center">
+            <form action="/exportar_pdf" method="post">
+                <input type="hidden" name="tablas" value="{{ tablas_nuevas | join(',') }}">
+                <input type="hidden" name="columnas" value="{{ columnas_nuevas | map(attribute=1) | join(',') }}">
+                <button type="submit" class="btn btn-danger btn-lg btn-custom">📄 Exportar reporte PDF</button>
+            </form>
+            <a href="/" class="btn btn-outline-primary btn-lg btn-custom">🔄 Nueva comparación</a>
+        </div>
+    </div>
+</body>
+</html>

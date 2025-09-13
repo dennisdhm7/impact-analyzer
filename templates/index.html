@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+  <!-- Analizar un esquema -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">🔎 Analizar un esquema</h2>
+    <p class="text-muted">Sube un archivo SQL y detecta tablas y columnas automáticamente.</p>
+  </div>
+
+  <form action="/analizar" method="post" enctype="multipart/form-data" class="mb-5">
+    <div class="mb-3">
+      <input type="file" name="archivo_sql" accept=".sql" required
+             class="form-control form-control-lg rounded-3 shadow-sm text-center">
+    </div>
+    <div class="text-center">
+      <button type="submit" class="btn btn-lg btn-success shadow px-5">🚀 Analizar</button>
+    </div>
+  </form>
+
+  <hr class="my-4">
+
+  <!-- Comparar dos esquemas -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-warning">📊 Comparar dos esquemas</h2>
+    <p class="text-muted">Selecciona el esquema actual y el modificado para ver las diferencias.</p>
+  </div>
+
+  <form action="/comparar" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label fw-bold">📂 Esquema actual:</label>
+      <input type="file" name="sql_actual" accept=".sql" required
+             class="form-control form-control-lg rounded-3 shadow-sm text-center">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">📂 Esquema modificado:</label>
+      <input type="file" name="sql_modificado" accept=".sql" required
+             class="form-control form-control-lg rounded-3 shadow-sm text-center">
+    </div>
+
+    <div class="text-center mt-4">
+      <button type="submit" class="btn btn-lg btn-primary shadow px-5">🔄 Comparar</button>
+    </div>
+  </form>
+
+{% endblock %}
